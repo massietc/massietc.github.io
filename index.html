@@ -609,11 +609,11 @@
     }
   </style>
   <link rel="stylesheet" href="refresh.css">
-  <link rel="stylesheet" href="cinematic.css">
-  <script defer src="cinematic.js"></script>
+  <link rel="stylesheet" href="cinematic.css?v=immersive-20261221">
+  <script defer src="cinematic.js?v=immersive-20261221"></script>
 </head>
 
-<body>
+<body class="au-home">
   <header>
     <div class="nav">
       <a href="/" class="brand">
@@ -644,7 +644,7 @@
           <img src="aureon-symol.png.png" alt="Aureon Scale logo">
           <div class="brand-text">Aureon <span>Scale</span></div>
         </a>
-        <button class="close-btn" onclick="closeMenu()">×</button>
+        <button class="close-btn" onclick="closeMenu()" aria-label="Close menu">×</button>
       </div>
 
       <nav class="mobile-links">
@@ -657,29 +657,90 @@
     </div>
   </div>
 
-  <main class="as-main">
-<section class="cine-hero" aria-labelledby="hero-heading">
-  <div class="cine-hero-inner container">
-    <div class="cine-copy">
-      <p class="as-kicker">Full-stack software &amp; digital growth</p>
-      <h1 id="hero-heading">Your vision.<br><em>Our technology.</em></h1>
-      <p class="as-lede">We build custom software, high-quality websites and AI automation for businesses — then help you reach the right audience through content and digital marketing.</p>
-      <div class="as-actions"><a class="btn btn-red" href="contact.html">Start your project</a><a class="btn btn-light" href="services.html">Explore services</a></div>
+  <main class="as-main immersive-home" id="main">
+  <section class="au-hero" aria-labelledby="hero-heading">
+    <div class="au-hero-grid container">
+      <div class="au-hero-copy">
+        <p class="as-kicker">Full-stack software &amp; digital growth</p>
+        <h1 id="hero-heading"><span>Build.</span><span>Automate.</span><span class="au-scale">Scale.</span></h1>
+        <p class="au-hero-lede">Custom software, websites, AI automation and creative growth. Built around your business, not the other way around.</p>
+        <div class="as-actions"><a href="contact.html" class="btn btn-red">Start your project <span aria-hidden="true">↗</span></a><a href="#experience" class="btn btn-light">Discover what we do <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <div class="au-stage" aria-hidden="true">
+        <div class="au-stage-halo"></div><canvas id="au-scene" class="au-scene"></canvas>
+        <div class="au-orbit au-orbit-one"></div><div class="au-orbit au-orbit-two"></div>
+        <div class="au-stage-floor"></div>
+      </div>
+      <div class="au-hero-bottom"><a href="#experience" class="au-scroll">Scroll to explore <span aria-hidden="true">↓</span></a><button type="button" id="au-motion" class="au-motion" aria-pressed="false" hidden><span class="au-play-icon" aria-hidden="true"></span> Pause motion</button></div>
     </div>
-    <div class="cine-visual" aria-hidden="true"><canvas class="cine-canvas"></canvas></div>
-    <a class="cine-scroll" href="#approach">Explore our approach</a>
-    <button type="button" class="cine-toggle" aria-pressed="false">Pause motion</button>
-  </div>
-</section>
-<section id="approach" class="as-stripe container" aria-label="Our approach"><div><strong>Build</strong><p>Software and websites designed around your needs.</p></div><div><strong>Automate</strong><p>Connect tools and reduce repetitive manual work.</p></div><div><strong>Scale</strong><p>Build visibility with content and marketing.</p></div></section>
-<section class="as-section container cine-proof">
-    <div><p class="as-kicker">Connected business software</p><h2>Built around your workflow.</h2><p>Connect the website your customers see with the systems your business relies on — from customer intake and bookings to follow-up and internal tools.</p><div class="as-actions"><a class="as-link" href="services.html#software">Explore custom software</a></div></div>
-    <div class="as-mock" aria-label="Illustrative software concept, not a live client product">
-<p class="as-mock-label">Example: connected business software</p><div class="as-window"><div class="as-window-top"><span>Operations workspace</span><span class="as-window-dot" aria-hidden="true"><i></i><i></i><i></i></span></div><div class="as-workspace"><div class="as-side"><strong>Overview</strong><span>Customers</span><span>Bookings</span><span>Invoices</span></div><div class="as-work-content"><div class="as-mock-title">Your business in one place</div><div class="as-mock-grid"><div class="as-mock-stat"><span>Customer intake</span><strong>Connected</strong></div><div class="as-mock-stat"><span>Follow-up</span><strong>Automated</strong></div></div><div class="as-mock-list"><div class="as-mock-line"><span>New inquiry</span><span>Received</span></div><div class="as-mock-line"><span>Appointment</span><span>Scheduled</span></div><div class="as-mock-line"><span>Invoice</span><span>Draft</span></div></div></div></div></div><div class="as-flow" aria-hidden="true"><b>Website</b><i></i><b>Software</b><i></i><b>AI assistant</b></div><p class="as-caption">Illustrative concept — designed around your workflow.</p></div>
-</section>
-<section class="as-section container"><div class="as-head"><div><p class="as-kicker">Capabilities</p><h2>Everything your next digital project needs.</h2></div><p>One partner for the software behind your business and the digital presence that brings people to it.</p></div><div class="as-pillar-grid"><article class="as-pillar as-pillar-feature"><div class="as-icon" aria-hidden="true">⌘</div><h3>Custom software</h3><p>From an idea to a working business application, including frontend, backend, databases and integrations.</p><a class="as-link" href="services.html#software">Explore custom software</a></article><article class="as-pillar"><div class="as-icon" aria-hidden="true">▤</div><h3>Websites</h3><p>Responsive websites, e-commerce, customer portals, booking experiences and landing pages.</p><a class="as-link" href="services.html#websites">Explore websites</a></article><article class="as-pillar"><div class="as-icon" aria-hidden="true">✳</div><h3>AI & automation</h3><p>AI assistants, lead handling, workflow integrations and automated customer follow-up.</p><a class="as-link" href="services.html#automation">Explore AI &amp; automation</a></article><article class="as-pillar"><div class="as-icon" aria-hidden="true">▦</div><h3>Dashboards</h3><p>Manage customers, invoices, bookings, inventory and reporting in one organized system.</p><a class="as-link" href="services.html#dashboards">Explore dashboards</a></article><article class="as-pillar"><div class="as-icon" aria-hidden="true">▶</div><h3>Content creation</h3><p>Short-form video, creative strategy, social visuals and content tailored to your business.</p><a class="as-link" href="services.html#content">Explore content creation</a></article><article class="as-pillar"><div class="as-icon" aria-hidden="true">↗</div><h3>Digital marketing</h3><p>Build targeted campaigns, improve landing pages and connect marketing with your sales process.</p><a class="as-link" href="services.html#marketing">Explore digital marketing</a></article></div></section>
-<section class="as-section container" id="examples"><div class="as-head"><div><p class="as-kicker">Software concepts</p><h2>Imagine what we could build for you.</h2></div><p>Examples of project types we can scope and design. These are illustrative concepts, not past client results.</p></div><div class="as-examples"><article class="as-example"><div class="as-demo"><div class="as-demo-box"><strong>Invoicing workspace</strong><small>Invoice overview</small><div class="as-demo-row">Invoice draft <b>Ready</b></div><div class="as-demo-row">Customer details <b>Saved</b></div><div class="as-demo-progress"><i></i><i></i><i></i></div></div></div><h3>Custom invoice platform</h3><p>Create and manage invoices, client records and payment workflows.</p></article><article class="as-example"><div class="as-demo"><div class="as-demo-box"><strong>Booking portal</strong><small>Available appointments</small><div class="as-demo-row">Tuesday, 10:00 AM <b>Available</b></div><div class="as-demo-row">Thursday, 2:00 PM <b>Available</b></div><div class="as-demo-row">Confirmation <b>Automatic</b></div></div></div><h3>Customer booking system</h3><p>Let customers schedule services and give your business an organized calendar.</p></article><article class="as-example"><div class="as-demo as-demo-flow"><div class="as-demo-box"><strong>AI inquiry workflow</strong><div class="as-demo-row">Receive inquiry <b>Trigger</b></div><div class="as-demo-row">Collect details <b>AI</b></div><div class="as-demo-row">Notify your team <b>Action</b></div></div></div><h3>AI business assistant</h3><p>Handle routine questions, collect lead details and hand off to people when needed.</p></article></div></section>
-<section class="as-section container"><div class="as-head"><div><p class="as-kicker">Our process</p><h2>From your idea to a working solution.</h2></div><p>Clear communication and project-specific scope at every stage.</p></div><div class="as-step-grid"><article class="as-step"><h3>Discover</h3><p>Tell us how your business works, what is missing and what you want the software to do.</p></article><article class="as-step"><h3>Define & design</h3><p>We agree on requirements, the customer experience, timeline and scope before development.</p></article><article class="as-step"><h3>Build & test</h3><p>We develop the agreed solution, connect the necessary tools and test the key workflows.</p></article><article class="as-step"><h3>Launch & iterate</h3><p>We help you get the solution running. Further support and improvements can be arranged.</p></article></div></section><section class="as-cta container"><div><h2>Let’s build what your business needs.</h2><p>Bring us the problem, the idea or the system you want to improve. We'll discuss the best way forward.</p></div><div><div class="as-actions"><a class="btn btn-red" href="contact.html">Discuss your project</a></div></div></section>
+  </section>
+
+  <section class="au-intro container" id="experience">
+    <div class="au-intro-head"><p class="as-kicker">What we do</p><h2>One digital partner.<br><em>Every layer.</em></h2><p>From the first customer interaction to the software running behind the scenes, we design the systems that help a business work better.</p></div>
+    <div class="au-experience" id="au-experience">
+      <div class="au-experience-content">
+        <div class="au-selectors" aria-label="Explore our capabilities">
+          <button type="button" class="au-select active" data-demo="0" aria-pressed="true"><span>Build</span><span>↗</span></button>
+          <button type="button" class="au-select" data-demo="1" aria-pressed="false"><span>Automate</span><span>↗</span></button>
+          <button type="button" class="au-select" data-demo="2" aria-pressed="false"><span>Scale</span><span>↗</span></button>
+        </div>
+        <div class="au-demo-copy" data-copy="0"><h3>Software that fits.</h3><p>Custom web applications, customer portals, websites, dashboards and the database and integrations connecting them.</p><a href="services.html#software" class="as-link">Explore software development ↗</a></div>
+        <div class="au-demo-copy" data-copy="1" hidden><h3>Work that flows.</h3><p>AI receptionists, lead handling, appointment scheduling and connected workflows that support your team.</p><a href="services.html#automation" class="as-link">Explore AI automation ↗</a></div>
+        <div class="au-demo-copy" data-copy="2" hidden><h3>Creative that connects.</h3><p>Content, marketing and landing pages designed to reach customers and help convert attention into action.</p><a href="services.html#marketing" class="as-link">Explore digital growth ↗</a></div>
+      </div>
+      <div class="au-demo-stage" aria-label="Illustrative examples of digital solutions Aureon Scale can build">
+        <div class="au-demo-note"><span>Interactive concept</span><span>Illustrative, not live client data</span></div>
+        <div class="au-demo-scene is-current" data-scene="0">
+          <div class="au-product-window au-build-ui">
+            <div class="au-ui-top"><i></i><i></i><i></i><span>Operations dashboard</span></div>
+            <div class="au-ui-body"><div class="au-ui-sidebar"><b>Workspace</b><span>Overview</span><span>Customers</span><span>Bookings</span><span>Invoices</span></div><div class="au-ui-main"><strong>All in one place</strong><div class="au-ui-kpis"><div>New inquiry<b>Received</b></div><div>Booking<b>Scheduled</b></div></div><div class="au-ui-chart"><i style="--v:26%"></i><i style="--v:42%"></i><i style="--v:33%"></i><i style="--v:59%"></i><i style="--v:47%"></i><i style="--v:72%"></i><i style="--v:83%"></i></div><div class="au-ui-row"><span>Customer records</span><b>Connected</b></div><div class="au-ui-row"><span>Notifications</span><b>Enabled</b></div></div></div>
+          </div>
+          <div class="au-phone"><div class="au-phone-notch"></div><span>Customer portal</span><strong>Book a service</strong><div class="au-calendar"><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>15</i></div><div class="au-phone-slot">11:00 AM</div><div class="au-phone-slot">2:30 PM</div><div class="au-phone-button">Confirm booking</div></div>
+        </div>
+        <div class="au-demo-scene" data-scene="1" hidden>
+          <div class="au-flow-demo"><div class="au-flow-node" style="--delay:0s"><b>01</b><div><strong>New inquiry</strong><small>Website or phone</small></div><i></i></div><div class="au-flow-connection"></div><div class="au-flow-node" style="--delay:.7s"><b>02</b><div><strong>AI receptionist</strong><small>Collect details &amp; qualify</small></div><i></i></div><div class="au-flow-connection"></div><div class="au-flow-node" style="--delay:1.4s"><b>03</b><div><strong>Appointment</strong><small>Calendar &amp; team notification</small></div><i></i></div></div>
+        </div>
+        <div class="au-demo-scene" data-scene="2" hidden>
+          <div class="au-growth-stack"><div class="au-creative-card"><div class="au-creative-top">Content</div><div class="au-creative-visual"><span>CREATE<br>DEMAND.</span><div></div></div><small>Creative concept</small></div><div class="au-growth-card"><strong>Customer journey</strong><div class="au-growth-step"><b>01</b> Audience <i></i></div><div class="au-growth-step"><b>02</b> Landing page <i></i></div><div class="au-growth-step"><b>03</b> Inquiry <i></i></div><div class="au-growth-step"><b>04</b> Follow-up <i></i></div></div></div>
+        </div>
+        <div class="au-demo-footer"><div class="au-progress" aria-hidden="true"><i class="active"></i><i></i><i></i></div><button type="button" id="au-demo-play" class="au-demo-play" aria-pressed="false" hidden>Pause showcase</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="au-work">
+    <div class="container">
+      <div class="au-section-head"><div><p class="as-kicker">Selected work</p><h2>Ideas made real.</h2></div><p>Explore an actual website we've built, alongside examples of the kinds of solutions we can create for your business.</p></div>
+      <article class="au-case">
+        <div class="au-case-media" role="img" aria-label="Original illustrated starfield representing NV Works automotive lighting"><div class="au-case-stars" aria-hidden="true"></div><div class="au-case-browser"><div class="au-case-browser-top"><span></span><span></span><span></span><b>nvworks.site</b></div><div class="au-case-browser-body"><div class="au-case-brand">NV<span>WORKS</span></div><strong>Automotive<br>lighting &amp;<br>detailing.</strong><span class="au-case-pill">Discover NV Works ↗</span></div></div></div>
+        <div class="au-case-copy"><p class="as-kicker">Web development</p><h3>NV Works</h3><p>Automotive services website with an immersive night-sky theme, service information and a project inquiry experience.</p><a href="https://nvworks.site/" target="_blank" rel="noopener noreferrer" class="btn btn-red">Visit project ↗</a><p class="au-case-caption">Illustrative project preview; visit the live website to see the actual design.</p></div>
+      </article>
+      <div class="au-work-services"><a href="services.html#dashboards"><span>Business dashboards</span><span>↗</span></a><a href="services.html#websites"><span>Web experiences</span><span>↗</span></a><a href="services.html#automation"><span>AI systems</span><span>↗</span></a></div>
+    </div>
+  </section>
+
+  <section class="au-services container">
+    <div class="au-section-head"><div><p class="as-kicker">Capabilities</p><h2>Built for what<br>comes next.</h2></div><p>Choose one service or connect multiple solutions into a complete digital system.</p></div>
+    <div class="au-service-list">
+      <a class="au-service-row" href="services.html#software"><h3>Custom software</h3><p>Full-stack applications, databases, APIs and integrations.</p><span class="au-arrow">↗</span></a>
+      <a class="au-service-row" href="services.html#websites"><h3>Website development</h3><p>Responsive websites, online stores and customer portals.</p><span class="au-arrow">↗</span></a>
+      <a class="au-service-row" href="services.html#automation"><h3>AI &amp; automation</h3><p>AI agents, receptionists and automated business workflows.</p><span class="au-arrow">↗</span></a>
+      <a class="au-service-row" href="services.html#dashboards"><h3>Dashboards</h3><p>Manage customers, bookings, invoices and reporting.</p><span class="au-arrow">↗</span></a>
+      <a class="au-service-row" href="services.html#content"><h3>Content creation</h3><p>Creative strategy, production and short-form content.</p><span class="au-arrow">↗</span></a>
+      <a class="au-service-row" href="services.html#marketing"><h3>Digital marketing</h3><p>Campaigns, landing pages, lead generation and growth.</p><span class="au-arrow">↗</span></a>
+    </div>
+    <a href="services.html" class="btn btn-dark">Explore all services ↗</a>
+  </section>
+
+  <section class="au-process">
+    <div class="container au-process-inner"><div><p class="as-kicker">How we work</p><h2>From idea<br>to impact.</h2><p>Clear communication, project-specific scope and practical technology at every stage.</p></div><div class="au-process-steps">
+      <article><span>01</span><div><h3>Discover</h3><p>Understand your business, customers and what needs to change.</p></div></article>
+      <article><span>02</span><div><h3>Define &amp; design</h3><p>Agree on the experience, requirements, timeline and scope.</p></div></article>
+      <article><span>03</span><div><h3>Build &amp; test</h3><p>Develop the agreed solution and test the workflows that matter.</p></div></article>
+      <article><span>04</span><div><h3>Launch &amp; iterate</h3><p>Get the solution running and arrange ongoing improvements as needed.</p></div></article>
+    </div></div>
+  </section>
+  <section class="au-final container"><div><p class="as-kicker">Let's work together</p><h2>Your next move<br>starts here.</h2><p>Tell us what you want to create, improve or automate.</p><a href="contact.html" class="btn btn-red">Let's discuss your project ↗</a></div><div class="au-final-symbol" aria-hidden="true"><img src="aureon-symol.png.png" alt="" loading="lazy"></div></section>
 </main>
 
   <footer>
