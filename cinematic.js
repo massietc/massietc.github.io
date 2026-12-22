@@ -9,7 +9,7 @@ let canvas=document.querySelector('#au-scene');
 const demo=document.querySelector('#au-experience'), demoButton=document.querySelector('#au-demo-play');
 const buttons=[...document.querySelectorAll('[data-demo]')],scenes=[...document.querySelectorAll('[data-scene]')],copies=[...document.querySelectorAll('[data-copy]')],indicators=[...document.querySelectorAll('.au-progress i')];
 const steps=document.querySelector('.au-process-steps');
-let active=0,demoElapsed=0,demoLast=0, last=0, elapsed=0, mouseX=0,mouseY=0,smoothX=0,smoothY=0,scrollAmount=0;
+let active=0,demoElapsed=0,demoLast=0, last=0, lastDraw=0, elapsed=0, mouseX=0,mouseY=0,smoothX=0,smoothY=0,scrollAmount=0;
 const reveal=[...document.querySelectorAll('.au-intro-head,.au-experience,.au-section-head,.au-case,.au-work-services,.au-service-row,.au-process-steps article,.au-final,.as-head,.as-feature,.as-service,.as-story,.as-principles article,.as-person,.as-step,.as-cta')];
 let draw=()=>{},resize=()=>{};
 function setDemo(index,manual=false){
@@ -62,7 +62,7 @@ function frame(ts){
   raf=0;
   if(paused||!pageVisible)return;
   const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;
-  if(canvas&&heroVisible){elapsed+=dt;smoothX+=(mouseX-smoothX)*.065;smoothY+=(mouseY-smoothY)*.065;draw(elapsed);}
+  if(canvas&&heroVisible){elapsed+=dt;smoothX+=(mouseX-smoothX)*.065;smoothY+=(mouseY-smoothY)*.065;if(canvas.dataset.renderer!=='canvas'||ts-lastDraw>=32){lastDraw=ts;draw(elapsed);}}
   if(demo&&demoVisible&&!demoPaused){demoElapsed+=dt;if(demoElapsed>6.8)setDemo(active+1);}
   if((canvas&&heroVisible)||(demo&&demoVisible&&!demoPaused))raf=requestAnimationFrame(frame);
 }
@@ -209,7 +209,7 @@ function makeGL(gl){
 }
 function makeCanvas2D(ctx){
  let w=1,h=1;
- const meshes=[0,1,2].map(i=>createRing(i,60,12)).concat(createCore(12,16));
+ const mobile=innerWidth<760;const meshes=[0,1,2].map(i=>createRing(i,mobile?52:84,mobile?12:16)).concat(createCore(mobile?12:16,mobile?16:22));
  resize=()=>{const r=canvas.getBoundingClientRect();w=r.width;h=r.height;let d=Math.min(devicePixelRatio||1,1.4);canvas.width=Math.max(1,Math.round(w*d));canvas.height=Math.max(1,Math.round(h*d));ctx.setTransform(d,0,0,d,0,0);if(paused||!heroVisible)draw(elapsed);};
  draw=t=>{
   ctx.clearRect(0,0,w,h);const rs=transforms(t),faces=[],s=Math.min(w,h)*.245;
