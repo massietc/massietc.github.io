@@ -102,12 +102,23 @@ h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-weight:400}button,input,select{font:inh
 @media(max-height:700px) and (max-width:760px){.story-stage{min-height:0;grid-template-rows:minmax(150px,35svh) 1fr}.story-heading{font-size:clamp(35px,7.8vw,43px);margin:12px 0 7px}.story-panel{padding-top:14px}.story-copy{font-size:12px;line-height:1.45}.story-tab{padding-top:8px}.story-tabs{margin-top:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.hero-camera,.hero-content,.room-photo{transform:none!important;opacity:1!important}.js .reveal{opacity:1!important;transform:none!important;clip-path:none!important}.story{height:auto}.story-stage{position:relative;height:auto;min-height:580px}.story-guide{display:none}}
 </style>
-</head>
+<style>
+.nav a[aria-current="page"]{color:var(--gold);opacity:1}.nav a[aria-current="page"]:after{transform:scaleX(1)}
+@media(min-width:761px) and (max-width:900px){.header{grid-template-columns:1fr auto}.reserve-nav{display:none}.menu-toggle{display:flex;padding:8px 0}.nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:#191813;padding:10px var(--gutter) 23px;gap:0}.header.open .nav{display:flex}.nav a{padding:17px 0;border-bottom:1px solid #fff2}.nav a:after{display:none}}
+</style><style>
+.menu-teaser{display:grid;grid-template-columns:1.05fr .95fr;align-items:stretch;background:#e9dfce;border:1px solid #c7baa7;overflow:hidden;min-height:480px}
+.menu-teaser-photo{min-height:440px;background-image:var(--steak);background-position:center;background-size:cover;transition:transform 1s var(--ease)}
+.menu-teaser:hover .menu-teaser-photo{transform:scale(1.025)}
+.menu-teaser-copy{position:relative;background:#e9dfce;padding:clamp(28px,5vw,74px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:24px}
+.menu-teaser-copy .display{font-size:clamp(42px,5vw,72px)}
+@media(max-width:760px){.menu-teaser{grid-template-columns:1fr;min-height:0}.menu-teaser-photo{min-height:0;aspect-ratio:1.35}.menu-teaser-copy{gap:20px}}
+@media(prefers-reduced-motion:reduce){.menu-teaser-photo{transform:none!important}}
+</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a><div class="progress" aria-hidden="true"><i id="page-progress"></i></div>
 <header class="header" id="header">
   <a class="logo" href="#top" aria-label="Ember and Fig home"><span class="logo-icon" aria-hidden="true"></span><span class="logo-word">EMBER <em>&amp;</em> FIG</span></a>
-  <nav class="nav" id="nav" aria-label="Main navigation"><a href="#experience">Our experience</a><a href="#menu">The menu</a><a href="#reservation">Reservations</a></nav>
+  <nav class="nav" id="nav" aria-label="Main navigation"><a href="./" aria-current="page">Home</a><a href="#experience">Our experience</a><a href="menu.html">The menu</a><a href="#reservation">Reservations</a></nav>
   <a class="reserve-nav" href="#reservation">Reserve a table ↗</a>
   <button class="menu-toggle" id="menu-toggle" aria-controls="nav" aria-label="Open menu" aria-expanded="false">Menu <i aria-hidden="true"></i></button>
 </header>
@@ -118,7 +129,7 @@ h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-weight:400}button,input,select{font:inh
     <p class="eyebrow">Contemporary Mediterranean · Live fire</p>
     <h1 aria-label="Where fire meets flavor."><span class="mask"><span>Where fire</span></span> <span class="mask"><span>meets <em>flavor.</em></span></span></h1>
     <p class="hero-description">An intimate dining experience inspired by the Mediterranean, shaped by the seasons and brought to life over an open flame.</p>
-    <div class="hero-actions"><a class="btn btn-copper" href="#menu">Explore our menu <i aria-hidden="true">↗</i></a><a class="btn btn-ghost" href="#reservation">Reserve a table <i aria-hidden="true">↗</i></a></div>
+    <div class="hero-actions"><a class="btn btn-copper" href="menu.html">Explore our menu <i aria-hidden="true">↗</i></a><a class="btn btn-ghost" href="#reservation">Reserve a table <i aria-hidden="true">↗</i></a></div>
   </div>
   <div class="hero-bottom"><a class="hero-scroll" href="#experience"><i aria-hidden="true">↓</i> Scroll to experience</a><div class="hero-controls"><span class="scene-label" id="scene-label">The fire</span><div class="scene-dots" aria-label="Cinematic scene selection"><button class="scene-dot active" data-scene="0" aria-label="Open fire" aria-pressed="true"><span></span></button><button class="scene-dot" data-scene="1" aria-label="Signature dish" aria-pressed="false"><span></span></button><button class="scene-dot" data-scene="2" aria-label="Dining room" aria-pressed="false"><span></span></button></div><button class="motion-toggle" id="motion-toggle" aria-label="Pause automatic motion" title="Pause automatic motion">Ⅱ</button></div></div>
 </section>
@@ -137,19 +148,9 @@ h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-weight:400}button,input,select{font:inh
 </section>
 <section class="wrap menu-section" id="menu">
   <div class="section-top reveal"><p class="eyebrow">The menu</p><span class="line"></span></div>
-  <div class="menu-head"><h2 class="display reveal">Rooted in season.<br><em>Finished by fire.</em></h2><p class="paragraph reveal">A selection of plates that celebrate bright ingredients, bold contrasts and the unmistakable depth of live-fire cooking.</p></div>
-  <div class="menu-layout reveal">
-    <div class="menu-visual" role="img" id="menu-visual" aria-label="Flame-grilled branzino"><div class="menu-photo active"></div><div class="menu-photo"></div><div class="menu-photo"></div><span class="menu-caption" id="menu-caption">From the coast</span></div>
-    <div class="menu-content">
-      <div class="menu-tabs" aria-label="Menu categories"><button class="menu-tab active" data-menu="0" aria-pressed="true">Small plates</button><button class="menu-tab" data-menu="1" aria-pressed="false">From the fire</button><button class="menu-tab" data-menu="2" aria-pressed="false">Something sweet</button></div>
-      <h3 id="menu-title">To begin.</h3>
-      <ul class="menu-list" id="menu-list">
-        <li class="menu-dish"><div><h4 class="dish-name">Charred branzino bites</h4><p class="dish-description">Citrus, herbs, olive oil &amp; sea salt</p></div><span class="dish-price">$18</span></li>
-        <li class="menu-dish"><div><h4 class="dish-name">Ember-roasted carrots</h4><p class="dish-description">Whipped tahini, dukkah &amp; herbs</p></div><span class="dish-price">$14</span></li>
-        <li class="menu-dish"><div><h4 class="dish-name">Burrata &amp; figs</h4><p class="dish-description">Grilled sourdough, balsamic &amp; basil</p></div><span class="dish-price">$16</span></li>
-      </ul>
-      <p class="menu-note">Illustrative seasonal menu. Please ask your server about dietary needs when dining at a real restaurant.</p>
-    </div>
+  <div class="menu-teaser reveal">
+    <div class="menu-teaser-photo" role="img" aria-label="Signature live-fire ribeye"></div>
+    <div class="menu-teaser-copy"><h2 class="display">Rooted in season.<br><em>Finished by fire.</em></h2><p class="paragraph">Discover small plates, signature dishes from the open fire, and something sweet to finish.</p><a class="btn btn-dark" href="menu.html">Discover the menu <i aria-hidden="true">↗</i></a></div>
   </div>
 </section>
 <section class="reservation" id="reservation">
@@ -171,7 +172,7 @@ h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-weight:400}button,input,select{font:inh
 </section>
 </main>
 <footer class="footer">
-  <div class="footer-top"><a class="logo" href="#top"><span class="logo-icon" aria-hidden="true"></span><span class="logo-word">EMBER <em>&amp;</em> FIG</span></a><nav class="footer-nav" aria-label="Footer navigation"><a href="#experience">Experience</a><a href="#menu">Menu</a><a href="#reservation">Reservations</a><a href="#top">Back to top ↑</a></nav></div>
+  <div class="footer-top"><a class="logo" href="#top"><span class="logo-icon" aria-hidden="true"></span><span class="logo-word">EMBER <em>&amp;</em> FIG</span></a><nav class="footer-nav" aria-label="Footer navigation"><a href="#experience">Experience</a><a href="menu.html">Menu</a><a href="#reservation">Reservations</a><a href="#top">Back to top ↑</a></nav></div>
   <div class="footer-bottom"><span>© <span id="year">2026</span> Ember &amp; Fig. Restaurant website concept.</span><span>Designed by <a href="https://aureonscale.com/#work">Aureon Scale</a> · <a href="https://aureonscale.com/contact.html">Build your restaurant website</a></span></div>
 </footer>
 <script>
@@ -187,12 +188,7 @@ const storyData=[
  {title:"Every detail<br>has <em>purpose.</em>",copy:"From the char of the grill to the finishing herbs, each element brings balance and intensity.",caption:"The plate"},
  {title:"Slow down.<br><em>Stay awhile.</em>",copy:"Warm light, thoughtful details and a welcoming atmosphere create space for conversation.",caption:"The table"}
 ];
-const menuData=[
- {title:"To begin.",caption:"From the coast",alt:"Flame-grilled branzino",dishes:[["Charred branzino bites","Citrus, herbs, olive oil & sea salt",18],["Ember-roasted carrots","Whipped tahini, dukkah & herbs",14],["Burrata & figs","Grilled sourdough, balsamic & basil",16]]},
- {title:"Over the flame.",caption:"From the fire",alt:"Live-fire grilled ribeye",dishes:[["Charcoal ribeye","Charred shallots, rosemary & rich jus",42],["Flame-grilled branzino","Preserved lemon, olives & seasonal greens",32],["Fire-roasted cauliflower","Herbed lentils, tahini & pomegranate",24]]},
- {title:"A sweet finish.",caption:"Something sweet",alt:"Roasted fig and chocolate dessert",dishes:[["Chocolate & roasted figs","Dark chocolate cremeux, vanilla cream, pistachio",14],["Honey olive oil cake","Citrus, Greek yogurt & orange blossom",12],["Vanilla panna cotta","Seasonal fruit, almond crumble",12]]}
-];
-let motion=!reduce.matches,heroIndex=0,heroElapsed=0,heroVisible=true,storyVisible=false,storyTop=0,storyTravel=1,storyProgress=0,storyIndex=-1,manualStory=0,menuIndex=0,ptrX=0,ptrY=0,camX=0,camY=0,camScale=1.035,last=performance.now(),frame=0,needsScroll=true;
+let motion=!reduce.matches,heroIndex=0,heroElapsed=0,heroVisible=true,storyVisible=false,storyTop=0,storyTravel=1,storyProgress=0,storyIndex=-1,manualStory=0,ptrX=0,ptrY=0,camX=0,camY=0,camScale=1.035,last=performance.now(),frame=0,needsScroll=true;
 function animate(el,dy=16){if(!motion||!el.animate)return;el.getAnimations().forEach(a=>a.cancel());el.animate([{opacity:0,transform:"translateY("+dy+"px)"},{opacity:1,transform:"none"}],{duration:580,easing:"cubic-bezier(.18,.78,.23,1)"});}
 function setScene(n){heroIndex=(n+layers.length)%layers.length;heroElapsed=0;layers.forEach((el,i)=>el.classList.toggle("active",i===heroIndex));dots.forEach((el,i)=>{el.classList.toggle("active",i===heroIndex);el.setAttribute("aria-pressed",String(i===heroIndex));el.style.setProperty("--pct",motion?"0%":"100%");});q("#scene-label").textContent=labelData[heroIndex];}
 function updateStory(n,animateChange){if(n===storyIndex)return;storyIndex=n;let item=storyData[n];q("#story-heading").innerHTML=item.title;q("#story-copy").textContent=item.copy;q("#story-caption").textContent=item.caption;storyTabs.forEach((el,i)=>{el.classList.toggle("active",i===n);el.setAttribute("aria-pressed",String(i===n));});if(animateChange){animate(q("#story-heading"),25);animate(q("#story-copy"),13);}}
@@ -214,8 +210,6 @@ dots.forEach((el,i)=>el.addEventListener("click",()=>setScene(i)));q("#motion-to
 if(fine.matches){hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();ptrX=clamp((e.clientX-r.left)/r.width)*2-1;ptrY=clamp((e.clientY-r.top)/r.height)*2-1;},{passive:true});hero.addEventListener("pointerleave",()=>{ptrX=ptrY=0;},{passive:true});}
 window.addEventListener("scroll",()=>{needsScroll=true;},{passive:true});window.addEventListener("resize",measure,{passive:true});window.addEventListener("load",measure,{once:true});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);if(reduce.addEventListener)reduce.addEventListener("change",e=>setMotion(!e.matches));
 const header=q("#header"),navButton=q("#menu-toggle");function closeNav(){header.classList.remove("open");navButton.setAttribute("aria-expanded","false");navButton.setAttribute("aria-label","Open menu");}navButton.addEventListener("click",()=>{const open=header.classList.toggle("open");navButton.setAttribute("aria-expanded",String(open));navButton.setAttribute("aria-label",open?"Close menu":"Open menu");});qa("#nav a").forEach(a=>a.addEventListener("click",closeNav));document.addEventListener("keydown",e=>{if(e.key==="Escape")closeNav();});
-function setMenu(n){menuIndex=n;const d=menuData[n];qa(".menu-photo").forEach((el,i)=>el.classList.toggle("active",i===n));qa(".menu-tab").forEach((el,i)=>{el.classList.toggle("active",i===n);el.setAttribute("aria-pressed",String(i===n));});q("#menu-title").textContent=d.title;q("#menu-caption").textContent=d.caption;q("#menu-visual").setAttribute("aria-label",d.alt);const list=q("#menu-list");list.replaceChildren();d.dishes.forEach(([name,description,price])=>{const row=document.createElement("li");row.className="menu-dish";const div=document.createElement("div"),h=document.createElement("h4"),p=document.createElement("p"),span=document.createElement("span");h.className="dish-name";h.textContent=name;p.className="dish-description";p.textContent=description;span.className="dish-price";span.textContent="$"+price;div.append(h,p);row.append(div,span);list.append(row);});animate(q("#menu-title"),15);animate(list,12);}
-qa(".menu-tab").forEach((el,i)=>el.addEventListener("click",()=>setMenu(i)));
 const date=q("#date"),guests=q("#guests"),slots=q("#slots"),submit=q("#booking-submit"),result=q("#booking-result");let selectedTime=null;
 const localDate=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const today=new Date(),maxDate=new Date(today);maxDate.setDate(maxDate.getDate()+90);date.min=localDate(today);date.max=localDate(maxDate);const tomorrow=new Date(today);tomorrow.setDate(tomorrow.getDate()+1);date.value=localDate(tomorrow);
@@ -227,7 +221,7 @@ function availability(){selectedTime=null;result.hidden=true;slots.replaceChildr
 date.addEventListener("change",availability);guests.addEventListener("change",availability);
 q("#booking").addEventListener("submit",e=>{e.preventDefault();if(selectedTime===null||!date.checkValidity())return;const d=new Date(date.value+"T12:00:00");q("#booking-details").textContent=new Intl.DateTimeFormat(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"}).format(d)+" · "+labelTime(selectedTime)+" · "+guests.value+(guests.value==="1"?" guest":" guests");result.hidden=false;result.scrollIntoView({behavior:motion?"smooth":"auto",block:"nearest"});});q("#reset").addEventListener("click",()=>{availability();date.focus();});
 if("IntersectionObserver" in window){root.classList.add("js");const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target);}});},{threshold:.08});qa(".reveal").forEach(el=>observer.observe(el));}
-q("#year").textContent=today.getFullYear();availability();setScene(0);setMotion(motion);setMenu(0);measure();updateScroll();frame=requestAnimationFrame(tick);
+q("#year").textContent=today.getFullYear();availability();setScene(0);setMotion(motion);measure();updateScroll();frame=requestAnimationFrame(tick);
 })();
 </script>
 </body>
