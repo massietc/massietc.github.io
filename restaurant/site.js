@@ -37,7 +37,66 @@ q("#order-preview").addEventListener("click",()=>{const entries=Object.entries(c
 qa("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}}));save();
 const nav=q("#masthead"),navToggle=q("#nav-toggle");function navClose(){nav.classList.remove("open");navToggle.setAttribute("aria-expanded","false");}
 navToggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");navToggle.setAttribute("aria-expanded",String(open));});qa("#nav a").forEach(a=>a.addEventListener("click",navClose));document.addEventListener("keydown",e=>{if(e.key==="Escape")navClose();});
-const sceneEls=qa(".scene"),sceneButtons=qa(".scene-control");if(sceneEls.length){let current=0,playing=!reduced.matches,timer=0;const names=["Around the table","Over the open flame","Inside Ember & Fig"];function setScene(n){current=(n+sceneEls.length)%sceneEls.length;sceneEls.forEach((el,i)=>el.classList.toggle("active",i===current));sceneButtons.forEach((b,i)=>{b.classList.toggle("active",i===current);b.setAttribute("aria-pressed",String(i===current));});q("#scene-label").textContent=names[current];}function restart(){clearInterval(timer);if(playing)timer=setInterval(()=>{if(!document.hidden)setScene(current+1);},6200);}function setPlaying(v){playing=v;const b=q("#motion-button");b.textContent=v?"Ⅱ":"▶";b.setAttribute("aria-label",v?"Pause motion":"Play motion");restart();}sceneButtons.forEach((b,i)=>b.addEventListener("click",()=>{setScene(i);restart();}));q("#motion-button").addEventListener("click",()=>setPlaying(!playing));if(reduced.addEventListener)reduced.addEventListener("change",e=>setPlaying(!e.matches));setPlaying(playing);}
+const sceneEls=qa(".scene"),sceneButtons=qa(".scene-control"),video=q("#hero-film");
+if(sceneEls.length&&video){
+  const fallback=q("#hero-film-fallback"),button=q("#motion-button"),label=q("#scene-label");
+  const mobile=matchMedia("(max-width:620px)").matches,format=mobile?"mobile":"desktop";
+  const names=["Around the table","Over the open flame","Candlelit gathering"];
+  let current=0,userPaused=false,inView=true,fallbackActive=false,pending=false,attempt=0,timer=0,guard=0,seekTo=null;
+  const eligible=()=>!userPaused&&inView&&!document.hidden&&!reduced.matches;
+  const isPlaying=()=>!video.paused&&!video.ended&&video.readyState>=3;
+  video.defaultMuted=true;video.muted=true;video.playsInline=true;video.loop=true;
+  video.poster="media/hero-"+format+"-poster-0.webp";
+  video.src="media/hero-dining"+(mobile?"-mobile":"")+".mp4";
+  function updateButton(){const motion=!userPaused&&!reduced.matches;button.textContent=motion?"Ⅱ":"▶";button.setAttribute("aria-label",motion?"Pause motion":"Play motion");}
+  function renderScene(n,seek=false){
+    n=(n+sceneEls.length)%sceneEls.length;
+    const changed=n!==current;current=n;
+    sceneEls.forEach((el,i)=>el.classList.toggle("active",i===n));
+    sceneButtons.forEach((b,i)=>{b.classList.toggle("active",i===n);b.setAttribute("aria-pressed",String(i===n));});
+    label.textContent=names[n];
+    if(fallbackActive&&(changed||seek))fallback.src="media/hero-"+format+"-scene-"+current+".webp";
+    if(seek){seekTo=n*5+.01;if(video.readyState>=1){try{video.currentTime=seekTo;seekTo=null;}catch{}}}
+  }
+  function hideFallback(){clearInterval(timer);timer=0;fallbackActive=false;fallback.classList.remove("is-moving");fallback.hidden=true;fallback.removeAttribute("src");}
+  function showFilm(){if(!eligible()){stopMotion();return;}clearTimeout(guard);pending=false;hideFallback();video.classList.add("is-moving");}
+  function fallbackTick(){clearInterval(timer);timer=setInterval(()=>{if(eligible())renderScene(current+1,true);},5000);}
+  function showFallback(){
+    if(!eligible())return;
+    clearTimeout(guard);pending=false;video.classList.remove("is-moving");
+    if(fallbackActive)return;
+    fallbackActive=true;fallback.src="media/hero-"+format+"-scene-"+current+".webp";
+    fallback.hidden=false;fallback.classList.add("is-moving");fallbackTick();
+  }
+  function stopMotion(){attempt++;pending=false;clearTimeout(guard);hideFallback();video.classList.remove("is-moving");video.pause();}
+  function startMotion(force=false){
+    if(!eligible()){stopMotion();return;}
+    if(isPlaying()){showFilm();return;}
+    if(pending||(!force&&fallbackActive))return;
+    const token=++attempt;pending=true;video.muted=true;
+    clearTimeout(guard);guard=setTimeout(()=>{if(token===attempt&&!isPlaying())showFallback();},1500);
+    try{
+      const promise=video.play();
+      if(promise&&promise.catch)promise.catch(()=>{if(token===attempt)showFallback();});
+    }catch{if(token===attempt)showFallback();}
+  }
+  video.addEventListener("loadedmetadata",()=>{if(seekTo!==null){try{video.currentTime=seekTo;seekTo=null;}catch{}}});
+  video.addEventListener("playing",showFilm);
+  video.addEventListener("timeupdate",()=>{if(isPlaying()&&!fallbackActive&&eligible()&&!video.seeking){const n=Math.min(2,Math.floor(video.currentTime/5));if(n!==current)renderScene(n);}});
+  video.addEventListener("waiting",()=>{if(eligible()){clearTimeout(guard);guard=setTimeout(()=>{if(!isPlaying())showFallback();},1500);}});
+  video.addEventListener("pause",()=>{if(eligible()&&!pending)showFallback();});
+  video.addEventListener("error",showFallback);
+  fallback.addEventListener("error",()=>{fallback.classList.remove("is-moving");});
+  fallback.addEventListener("load",()=>{if(fallbackActive)fallback.classList.add("is-moving");});
+  sceneButtons.forEach((b,i)=>b.addEventListener("click",()=>{renderScene(i,true);if(fallbackActive)fallbackTick();if(eligible())startMotion(true);}));
+  button.addEventListener("click",()=>{if(reduced.matches)return;userPaused=!userPaused;updateButton();if(userPaused)stopMotion();else startMotion(true);});
+  document.addEventListener("visibilitychange",()=>{if(eligible())startMotion(true);else stopMotion();});
+  window.addEventListener("pageshow",()=>{if(eligible())startMotion(true);});
+  document.addEventListener("pointerdown",e=>{if(fallbackActive&&eligible()&&!e.target.closest(".scene-controls"))startMotion(true);},{passive:true});
+  if("IntersectionObserver"in window){new IntersectionObserver(entries=>{inView=entries[0].isIntersecting&&entries[0].intersectionRatio>=.08;if(eligible())startMotion(true);else stopMotion();},{threshold:[0,.08]}).observe(video.closest(".hero"));}
+  if(reduced.addEventListener)reduced.addEventListener("change",()=>{updateButton();if(eligible())startMotion(true);else stopMotion();});
+  renderScene(0);updateButton();startMotion();
+}
 if("IntersectionObserver" in window&&!reduced.matches){document.documentElement.classList.add("js");const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}}),{threshold:.08});qa(".reveal").forEach(el=>observer.observe(el));}
 const catering=q("#catering-form");if(catering){function estimate(){const result=q("#catering-result");if(!catering.checkValidity()){result.hidden=true;return;}const n=Number(q("#event-guests").value),rate=Number(q("#package").value);result.innerHTML='<strong>'+money(n*rate)+' estimated food subtotal</strong>'+n+' guests × '+money(rate)+' per person. Tax, service, staffing and delivery not included. This is not a real quote.';result.hidden=false;}catering.addEventListener("submit",e=>{e.preventDefault();estimate();});catering.addEventListener("change",()=>{if(!q("#catering-result").hidden)estimate();});}
 const booking=q("#booking");if(booking){const date=q("#date"),guests=q("#guests"),slots=q("#slots"),submit=q("#booking-submit"),result=q("#booking-result");let selected=null;const localDate=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");const today=new Date(),tomorrow=new Date(today),max=new Date(today);tomorrow.setDate(tomorrow.getDate()+1);max.setDate(max.getDate()+90);date.min=localDate(today);date.max=localDate(max);date.value=localDate(tomorrow);const labelTime=t=>(Math.floor(t/60)%12||12)+":"+String(t%60).padStart(2,"0")+" PM";

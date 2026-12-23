@@ -18,3 +18,18 @@ dialog{border:none;color:var(--ink);background:var(--paper);padding:0;border-rad
 @media(max-width:620px){:root{--gutter:21px}.hero{min-height:max(550px,74svh)}.hero h1{font-size:clamp(54px,13vw,82px)}.hero-inner{padding-top:42px;padding-bottom:98px}.hero-shade{background:linear-gradient(90deg,#13251bed,#1b291a60),linear-gradient(0deg,#142119dc,#14211915)}.hero-tail{bottom:20px;font-size:9px}.scene-control{width:25px}.brand-word{font-size:17px}.mark{width:35px;height:35px;font-size:20px}.header-actions{gap:7px}.cart-button{padding:8px}.nav-toggle{padding:10px}.section-head{align-items:flex-start;flex-direction:column;margin-bottom:24px;gap:16px}.quickstrip .wrap{gap:0;padding-inline:12px}.quickstrip a{font-size:11px;padding:5px 8px}.quickstrip .arrow{font-size:12px}.feature-grid{grid-template-columns:1fr}.dish-photo{height:220px}.feature-grid .card-title{flex-direction:row}.split{grid-template-columns:1fr;gap:25px}.split-image{min-height:300px;border-radius:7px 60px 7px 7px}.split-copy{padding-block:0}.fields{gap:8px}.booking-image{min-height:320px}.footer-top{grid-template-columns:1fr 1fr;gap:25px}.footer-top>div:first-child{grid-column:1/-1}.footer-top>div:last-child{grid-column:auto}.footer-bottom{flex-direction:column;align-items:start}.menu-banner{grid-template-columns:1fr}.menu-banner-image{min-height:225px;order:-1}.menu-banner-copy{padding:26px var(--gutter) 36px}.menu-banner h1{font-size:64px}.catalog-grid{grid-template-columns:1fr}.catalog-grid .dish-photo{height:220px}.filters{gap:13px}.search{max-width:100%}.filter-tabs{flex:1 0 100%;gap:7px}.filter-tab{padding:9px 11px;font-size:12px}.menu-bottom{padding:23px;flex-direction:column;align-items:start}.concierge-trigger{bottom:16px;right:16px;padding:13px 16px}.concierge{right:15px;bottom:73px}}
 @media(max-width:380px){.nav-inner{padding-inline:12px}.brand-word{font-size:15px}.header-actions{gap:4px}.cart-button,.nav-toggle{padding:7px}.hero-actions .btn{padding:13px 15px;font-size:12px}.fields{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.scene,.scene.active{transform:none!important}.js .reveal{opacity:1!important;transform:none!important}}
+
+/* Cinematic restaurant hero: native film with an animated image fallback. */
+.hero-film,.hero-film-fallback{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;opacity:0;transition:opacity .24s ease;}
+.hero-film.is-moving,.hero-film-fallback.is-moving{opacity:1;}
+.hero-pictures .scene{transform:none;transition:opacity .5s ease;}
+.hero-pictures .scene:nth-child(1){background-image:url("media/hero-desktop-poster-0.webp");}
+.hero-pictures .scene:nth-child(2){background-image:url("media/hero-desktop-poster-1.webp");}
+.hero-pictures .scene:nth-child(3){background-image:url("media/hero-desktop-poster-2.webp");}
+@media(max-width:620px){
+.hero-pictures .scene:nth-child(1){background-image:url("media/hero-mobile-poster-0.webp");}
+.hero-pictures .scene:nth-child(2){background-image:url("media/hero-mobile-poster-1.webp");}
+.hero-pictures .scene:nth-child(3){background-image:url("media/hero-mobile-poster-2.webp");}
+.hero-shade{background:linear-gradient(90deg,#13251bc7,#1b291a45),linear-gradient(0deg,#142119dc,#14211925);}
+}
+@media(prefers-reduced-motion:reduce){.hero-film,.hero-film-fallback{display:none!important;}}
