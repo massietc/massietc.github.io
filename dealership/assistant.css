@@ -1,0 +1,40 @@
+/* Eastline Motors vehicle-guide demo: scoped styles, separate from the page. */
+.el-assistant{--el-ink:#182535;--el-muted:#617184;--el-orange:#e95624;--el-line:#dce5eb;--el-soft:#f5f8fa;position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:90;font-family:Inter,'Segoe UI',Arial,sans-serif;color:var(--el-ink);line-height:1.4}
+.el-assistant *{box-sizing:border-box}
+.el-assistant [hidden]{display:none!important}
+.el-assistant-launch{display:flex;align-items:center;gap:10px;border:1px solid #e95624;background:var(--el-orange);color:#fff;font-size:.88rem;font-weight:750;padding:13px 17px;border-radius:100px;min-height:50px;box-shadow:0 7px 24px #9c361b33;cursor:pointer;transition:transform .2s,background .2s}
+.el-assistant-launch:hover{background:#d5491b;transform:translateY(-2px)}
+.el-assistant-bubble{display:grid;place-items:center;width:23px;height:19px;border:2px solid currentColor;border-radius:7px;position:relative;font-size:10px;line-height:1;letter-spacing:1px}
+.el-assistant-bubble:after{content:"";position:absolute;bottom:-5px;left:4px;width:6px;height:6px;background:inherit;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:skewY(-30deg)}
+.el-assistant-panel{position:absolute;right:0;bottom:65px;width:min(390px,calc(100vw - 28px));height:min(590px,calc(100dvh - 120px));min-height:260px;display:flex;flex-direction:column;background:#fff;border:1px solid var(--el-line);border-radius:15px;overflow:hidden;box-shadow:0 20px 60px #24394a33}
+.el-assistant-header{display:flex;gap:11px;align-items:center;padding:16px;background:#fff;border-bottom:1px solid var(--el-line);flex-shrink:0}
+.el-assistant-mark{width:41px;height:41px;display:grid;place-items:center;background:#fff0e9;border:1px solid #f4c5b2;color:#cd481a;border-radius:10px;font-size:23px;font-weight:900;font-style:italic;line-height:1}
+.el-assistant-header-copy{flex:1;min-width:0}
+.el-assistant-header h2{margin:0;font:750 1rem/1.25 Inter,'Segoe UI',Arial,sans-serif;letter-spacing:-.02em;color:var(--el-ink)}
+.el-assistant-header p{margin:3px 0 0;color:var(--el-muted);font-size:.72rem}
+.el-assistant-close{width:37px;height:37px;display:grid;place-items:center;background:#f5f8fa;border:1px solid var(--el-line);border-radius:8px;color:#344658;font-size:1.6rem;line-height:1;cursor:pointer}
+.el-assistant-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;background:#f6f8fa;padding:15px 12px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}
+.el-assistant-message{max-width:94%;align-self:flex-start;display:flex;flex-direction:column;gap:8px}
+.el-assistant-message.el-user{align-self:flex-end;max-width:87%}
+.el-assistant-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;background:#fff;border:1px solid #e1e7eb;border-radius:4px 12px 12px 12px;padding:11px 12px;color:var(--el-ink);font-size:.85rem;line-height:1.55;box-shadow:0 2px 8px #26384b08}
+.el-user .el-assistant-text{background:#e95624;color:#fff;border:1px solid #e95624;border-radius:12px 4px 12px 12px}
+.el-assistant-card{display:grid;grid-template-columns:86px minmax(0,1fr);gap:9px;background:#fff;border:1px solid var(--el-line);border-radius:9px;overflow:hidden;padding:7px}
+.el-assistant-thumb{background-image:var(--inventory-image);background-size:300% 200%;background-repeat:no-repeat;background-color:#e9edf1;border-radius:5px;min-height:62px;align-self:start}
+.el-assistant-card h3{font:750 .8rem/1.25 Inter,'Segoe UI',Arial,sans-serif;color:var(--el-ink);margin:1px 0 3px;letter-spacing:-.02em}
+.el-assistant-card p{font-size:.72rem;color:var(--el-muted);margin:0 0 5px;line-height:1.3}
+.el-assistant-card strong{font-size:.78rem;color:var(--el-ink)}
+.el-assistant-card .el-assistant-action{display:block;margin-top:5px;padding:5px 8px;min-height:30px;font-size:.69rem}
+.el-assistant-actions{display:flex;flex-wrap:wrap;gap:6px}
+.el-assistant-action{background:#fff7f2;border:1px solid #f0c1ad;border-radius:7px;padding:8px 10px;min-height:34px;color:#a73813;font-size:.75rem;font-weight:700;cursor:pointer;text-align:left}
+.el-assistant-action:hover{background:#ffeade;border-color:#e95624}
+.el-assistant-quick{flex-shrink:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:9px 10px;background:#fff;border-top:1px solid var(--el-line)}
+.el-assistant-quick button{white-space:nowrap;border:1px solid var(--el-line);background:#fff;border-radius:100px;color:#35475a;padding:7px 10px;font-size:.72rem;font-weight:650;cursor:pointer}
+.el-assistant-quick button:hover{color:#b94117;border-color:#e95624;background:#fff6f0}
+.el-assistant-composer{display:flex;align-items:center;gap:8px;padding:11px 12px 6px;background:#fff;border-top:1px solid var(--el-line)}
+.el-assistant-composer input{flex:1;min-width:0;min-height:43px;background:#f5f8fa;border:1px solid #d9e3ea;color:#182535;border-radius:8px;padding:10px 11px;font-size:16px;line-height:1.2}
+.el-assistant-send{border:1px solid var(--el-orange);background:var(--el-orange);color:white;border-radius:8px;width:44px;height:43px;flex:0 0 44px;cursor:pointer;font-size:1.4rem;font-weight:700;line-height:1}
+.el-assistant-send:hover{background:#d84c1d}
+.el-assistant-disclaimer{padding:3px 13px 10px;background:#fff;font-size:.66rem;color:#687787;margin:0;line-height:1.35}
+.el-assistant button:focus-visible,.el-assistant input:focus-visible{outline:2px solid #e95624;outline-offset:2px}
+@media(max-width:550px){.el-assistant{right:13px;bottom:calc(13px + env(safe-area-inset-bottom,0px) + var(--el-keyboard,0px))}.el-assistant-launch{padding:12px 14px;min-height:47px;font-size:.82rem}.el-assistant-panel{bottom:59px;width:calc(100vw - 26px);height:min(590px,calc(var(--el-vh,100dvh) - 104px));border-radius:12px}.el-assistant-header{padding:12px}.el-assistant-disclaimer{padding-bottom:8px}}
+@media(prefers-reduced-motion:reduce){.el-assistant-launch{transition:none}}

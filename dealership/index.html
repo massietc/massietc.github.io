@@ -112,6 +112,7 @@ label.field{color:#596979}select,input{background:#f5f7f9;color:#1e2b39;border-c
 .hero-motion-fallback{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 45%;z-index:2;pointer-events:none;opacity:1}
 .hero-media.native-playing .hero-motion-fallback{visibility:hidden;opacity:0}
 </style>
+<link rel="stylesheet" href="assistant.css?v=1">
 </head>
 <body>
 <div class="topline"><div class="wrap"><span>Independent dealership website concept</span><span>San Diego County, California</span></div></div>
@@ -264,4 +265,5 @@ compareA.addEventListener('change',()=>renderCompare(compareA));compareB.addEven
 function openComparison(v){compareA.value=String(v.id);renderCompare(compareA);if(dialog.open)dialog.close();$('compare').scrollIntoView({behavior:reduced?'auto':'smooth'})}
 renderCompare();
 </script>
+<script src="assistant.js?v=1" defer></script>
 </body></html>
