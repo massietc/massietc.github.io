@@ -660,11 +660,14 @@
 /* END SOCIAL MEDIA CSS */
   </style>
   <link rel="stylesheet" href="cinematic.css?v=immersive-20261221">
-  <script defer src="cinematic.js?v=immersive-20261221"></script>
-  <script defer src="/olivia.js?v=20261222"></script>
+  <script defer src="cinematic.js?v=20261226"></script>
+  <script defer src="/olivia.js?v=20261226"></script>
+  <link rel="stylesheet" href="/accessibility-enhancements.css?v=20261226">
+  <script defer src="/accessibility-enhancements.js?v=20261226"></script>
 </head>
 
 <body class="cine-contact">
+  <a class="aureon-skip" href="#main">Skip to content</a>
   <header>
     <div class="nav">
       <a href="/" class="brand">
@@ -672,7 +675,7 @@
         <div class="brand-text">Aureon <span>Scale</span></div>
       </a>
 
-      <nav class="desktop-links">
+      <nav class="desktop-links" aria-label="Main navigation">
         <a href="/">Home</a>
         <a href="services.html">Services</a>
         <a href="about.html">About us</a>
@@ -680,7 +683,7 @@
         <a href="contact.html" class="nav-cta">Contact</a>
       </nav>
 
-      <button class="menu-btn" onclick="openMenu()" aria-label="Open menu">
+      <button type="button" class="menu-btn" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
@@ -688,17 +691,17 @@
     </div>
   </header>
 
-  <div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
     <div class="mobile-card">
       <div class="mobile-top">
         <a href="/" class="brand">
           <img src="aureon-symol.png.png?v=red-20261222" alt="Aureon Scale logo">
           <div class="brand-text">Aureon <span>Scale</span></div>
         </a>
-        <button class="close-btn" onclick="closeMenu()" aria-label="Close menu">×</button>
+        <button type="button" class="close-btn" aria-label="Close menu">×</button>
       </div>
 
-      <nav class="mobile-links">
+      <nav class="mobile-links" aria-label="Mobile navigation">
         <a href="/">Home</a>
         <a href="services.html">Services</a>
         <a href="about.html">About us</a>
@@ -708,7 +711,7 @@
     </div>
   </div>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="hero container">
       <div class="eyebrow">
         <span class="dot"></span>
@@ -732,33 +735,33 @@
           Fill this out and your project details will be sent directly to Aureon Scale.
         </p>
 
-        <form action="https://formspree.io/f/meebwlyv" method="POST">
+        <form action="https://formspree.io/f/meebwlyv" method="POST" aria-describedby="consultation-privacy">
           <div class="form-grid">
             <label>
               Name
-              <input name="name" type="text" placeholder="Your name" required>
+              <input name="name" type="text" autocomplete="name" maxlength="120" placeholder="Your name" required>
             </label>
 
             <label>
               Email
-              <input name="email" type="email" placeholder="you@example.com" required>
+              <input name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
             </label>
           </div>
 
           <div class="form-grid">
             <label>
               Business name
-              <input name="business_name" type="text" placeholder="Business or brand">
+              <input name="business_name" type="text" autocomplete="organization" maxlength="150" placeholder="Business or brand">
             </label>
 
             <label>
               What matters most right now?
-              <input name="goal" type="text" placeholder="More leads, better systems, launch">
+              <input name="goal" type="text" maxlength="300" placeholder="More leads, better systems, launch">
             </label>
           </div>
 
-          <div>
-            <div class="chip-title">Which services do you want help with?</div>
+          <fieldset class="aureon-form-group">
+            <legend class="chip-title">Which services do you want help with?</legend>
 
             <div class="chips">
               <label class="chip">
@@ -781,16 +784,17 @@
                 <span>Marketing & growth</span>
               </label>
             </div>
-          </div>
+          </fieldset>
 
           <label>
             Tell us what you need
-            <textarea name="message" placeholder="What are you trying to launch, improve, or automate?" required></textarea>
+            <textarea name="message" maxlength="4000" placeholder="What are you trying to launch, improve, or automate?" required></textarea>
           </label>
 
           <input type="hidden" name="_subject" value="New Aureon Scale Consultation Request">
 
-          <p style="font-size:14px;line-height:1.6;color:#6F6A6B;margin:0 0 4px;">We use your details to respond to your project inquiry. Please do not include sensitive information or passwords. Read our <a href="privacy-policy.html" style="color:#AD3333;text-decoration:underline;text-underline-offset:3px;">Privacy Policy</a>.</p>
+          <p id="consultation-privacy" class="privacy-note">Your information is sent through Formspree to Aureon Scale to respond to your inquiry. Do not include passwords, financial information or sensitive personal details. Submitting this form does not subscribe you to marketing or authorize automated calls or texts. Read our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+          <label class="form-ack"><input type="checkbox" name="privacy_notice_acknowledged" value="yes" required aria-describedby="consultation-privacy"><span>I acknowledge the privacy notice and am requesting a response about my project.</span></label>
 
           <button class="btn btn-red submit-btn" type="submit">Request consultation</button>
         </form>
@@ -937,17 +941,7 @@
     </nav>
   </footer>
 
-  <script>
-    function openMenu() {
-      document.getElementById("mobileMenu").classList.add("active");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeMenu() {
-      document.getElementById("mobileMenu").classList.remove("active");
-      document.body.style.overflow = "auto";
-    }
-  </script>
+  
 </body>
 </html>
 

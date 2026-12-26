@@ -29,6 +29,8 @@ function syncDemo(){
   demo.classList.toggle('au-demo-paused',paused||demoPaused);
 }
 buttons.forEach((b,i)=>b.addEventListener('click',()=>setDemo(i,true)));
+if(demo)demo.addEventListener('focusin',()=>{demoPaused=true;syncDemo();});
+document.addEventListener('focusin',e=>{const pending=e.target.closest?.('.au-pending');if(pending){pending.classList.remove('au-pending');observer?.unobserve(pending);}});
 if(demoButton){demoButton.hidden=false;demoButton.addEventListener('click',()=>{demoPaused=!demoPaused;demoElapsed=0;syncDemo();schedule();});}
 function revealSetup(){
   if(observer)observer.disconnect();

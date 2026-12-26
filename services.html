@@ -678,11 +678,14 @@
   </style>
   <link rel="stylesheet" href="refresh.css">
   <link rel="stylesheet" href="cinematic.css?v=immersive-20261221">
-  <script defer src="cinematic.js?v=immersive-20261221"></script>
-  <script defer src="/olivia.js?v=20261222"></script>
+  <script defer src="cinematic.js?v=20261226"></script>
+  <script defer src="/olivia.js?v=20261226"></script>
+  <link rel="stylesheet" href="/accessibility-enhancements.css?v=20261226">
+  <script defer src="/accessibility-enhancements.js?v=20261226"></script>
 </head>
 
 <body class="au-interior">
+  <a class="aureon-skip" href="#main">Skip to content</a>
   <header>
     <div class="nav">
       <a href="/" class="brand">
@@ -690,7 +693,7 @@
         <div class="brand-text">Aureon <span>Scale</span></div>
       </a>
 
-      <nav class="desktop-links">
+      <nav class="desktop-links" aria-label="Main navigation">
         <a href="/">Home</a>
         <a href="services.html" aria-current="page">Services</a>
         <a href="about.html">About us</a>
@@ -698,7 +701,7 @@
         <a href="contact.html" class="nav-cta">Contact</a>
       </nav>
 
-      <button class="menu-btn" onclick="openMenu()" aria-label="Open menu">
+      <button type="button" class="menu-btn" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
@@ -706,17 +709,17 @@
     </div>
   </header>
 
-  <div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
     <div class="mobile-card">
       <div class="mobile-top">
         <a href="/" class="brand">
           <img src="aureon-symol.png.png?v=red-20261222" alt="Aureon Scale logo">
           <div class="brand-text">Aureon <span>Scale</span></div>
         </a>
-        <button class="close-btn" onclick="closeMenu()" aria-label="Close menu">×</button>
+        <button type="button" class="close-btn" aria-label="Close menu">×</button>
       </div>
 
-      <nav class="mobile-links">
+      <nav class="mobile-links" aria-label="Mobile navigation">
         <a href="/">Home</a>
         <a href="services.html" aria-current="page">Services</a>
         <a href="about.html">About us</a>
@@ -726,7 +729,7 @@
     </div>
   </div>
 
-  <main class="as-main">
+  <main class="as-main" id="main" tabindex="-1">
 <section class="as-hero container"><p class="as-kicker">Our services</p><div class="as-service-hero"><h1>Software built for <em>your business.</em></h1><div><p class="as-lede">Whether you need an entire application, a better website, automated workflows or a growth strategy, we'll help define a solution that fits.</p><div class="as-actions"><a class="btn btn-red" href="contact.html">Request a custom quote</a></div></div></div><nav class="as-jump" aria-label="Explore service categories"><a href="#software">Custom software</a><a href="#websites">Websites</a><a href="#automation">AI automation</a><a href="#dashboards">Dashboards</a><a href="#content">Content</a><a href="#marketing">Marketing</a><a href="#growth">Growth systems</a></nav></section>
 <section class="as-feature container" id="software"><div><p class="as-kicker">Full-stack development</p><h2>Need software that doesn't exist yet?</h2><p>Tell us what it should do. Aureon Scale designs and builds custom applications around your requirements, from the user experience to the logic and data behind it.</p><ul class="as-list"><li>Custom web applications, business tools and customer portals</li><li>Booking, invoicing, inventory and management software</li><li>Frontend interfaces, backend services and database design</li><li>APIs, user accounts, integrations and workflow automation</li><li>Testing, launch planning and ongoing improvements by agreement</li></ul><a href="contact.html" class="as-link">Tell us about your software idea</a></div><div class="as-stack" aria-label="Full-stack development components"><div><strong>User interface</strong><span>What your users see</span></div><div><strong>Application logic</strong><span>What the system does</span></div><div><strong>Data layer</strong><span>How records are organized</span></div><div><strong>API &amp; integrations</strong><span>How tools connect</span></div><div><strong>Deployment &amp; testing</strong><span>How it goes live</span></div></div></section>
 <section class="as-section container"><div class="as-head"><div><p class="as-kicker">Build. Automate. Scale.</p><h2>More ways we can help.</h2></div><p>Choose an individual service or combine them into a connected setup.</p></div><div class="as-service-grid">
@@ -858,17 +861,7 @@
     </nav>
   </footer>
 
-  <script>
-    function openMenu() {
-      document.getElementById("mobileMenu").classList.add("active");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeMenu() {
-      document.getElementById("mobileMenu").classList.remove("active");
-      document.body.style.overflow = "auto";
-    }
-  </script>
+  
 </body>
 </html>
 

@@ -544,10 +544,12 @@
     }
 
   </style>
+  <link rel="stylesheet" href="/accessibility-enhancements.css?v=20261226">
+  <script defer src="/accessibility-enhancements.js?v=20261226"></script>
 </head>
 
 <body>
-  <a class="legal-skip" href="#main">Skip to content</a>
+  <a class="aureon-skip" href="#main">Skip to content</a>
   <header>
     <div class="nav">
       <a href="/" class="brand">
@@ -555,7 +557,7 @@
         <div class="brand-text">Aureon <span>Scale</span></div>
       </a>
 
-      <nav class="desktop-links">
+      <nav class="desktop-links" aria-label="Main navigation">
         <a href="/">Home</a>
         <a href="services.html">Services</a>
         <a href="about.html">About us</a>
@@ -563,7 +565,7 @@
         <a href="contact.html" class="nav-cta">Contact</a>
       </nav>
 
-      <button class="menu-btn" onclick="openMenu()" aria-label="Open menu">
+      <button type="button" class="menu-btn" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
@@ -571,17 +573,17 @@
     </div>
   </header>
 
-  <div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
     <div class="mobile-card">
       <div class="mobile-top">
         <a href="/" class="brand">
           <img src="aureon-symol.png.png?v=red-20261222" alt="Aureon Scale logo">
           <div class="brand-text">Aureon <span>Scale</span></div>
         </a>
-        <button class="close-btn" onclick="closeMenu()" aria-label="Close menu">×</button>
+        <button type="button" class="close-btn" aria-label="Close menu">×</button>
       </div>
 
-      <nav class="mobile-links">
+      <nav class="mobile-links" aria-label="Mobile navigation">
         <a href="/">Home</a>
         <a href="services.html">Services</a>
         <a href="about.html">About us</a>
@@ -591,9 +593,9 @@
     </div>
   </div>
 
-  <main class="legal-wrap" id="main"><h1>Website Terms and Conditions</h1><p class="stamp">Effective: December 19, 2026</p>
+  <main class="legal-wrap" id="main" tabindex="-1"><h1>Website Terms and Conditions</h1><p class="stamp">Effective: December 26, 2026</p>
 
-<nav aria-label="Contents" class="toc"><strong>Contents</strong><ul><li><a href="#section-1">Scope</a></li><li><a href="#section-2">Permitted use</a></li><li><a href="#section-3">Consultations and proposals</a></li><li><a href="#section-4">Intellectual property</a></li><li><a href="#section-5">Information and availability</a></li><li><a href="#section-6">Third-party services</a></li><li><a href="#section-7">Results and limitations</a></li><li><a href="#section-8">Privacy</a></li><li><a href="#section-9">Changes and contact</a></li></ul></nav><section id="section-1"><h2>Scope</h2><p>These Website Terms apply to use of aureonscale.com, an informational and consultation website operated by Masih Safi under the Aureon Scale brand. If you engage us to provide services, a separate written agreement governs the engagement. Where these website terms conflict with that agreement, the signed agreement governs the services.</p></section><section id="section-2"><h2>Permitted use</h2><p>You may browse the site and submit legitimate business inquiries. Do not interfere with site security or availability, attempt unauthorized access, impersonate others, submit malicious code, send fraudulent information, or use the site to violate the law or infringe another person's rights.</p></section><section id="section-3"><h2>Consultations and proposals</h2><p>Website descriptions and examples are for general informational purposes. Submitting an inquiry does not create a paid service agreement or authorize us to charge you. Pricing, deliverables, timelines, support, payment terms and cancellation rights are established in the relevant written proposal or client agreement.</p></section><section id="section-4"><h2>Intellectual property</h2><p>Aureon Scale's original website materials, branding and content are protected by applicable intellectual property laws. Material belonging to third parties remains subject to the rights and licenses of its respective owners. You may view the site for legitimate purposes but may not copy, misrepresent, republish or commercially exploit protected material without permission or another lawful basis. Ownership and usage rights for client deliverables are determined under the service agreement.</p></section><section id="section-5"><h2>Information and availability</h2><p>We aim to keep website information useful and accurate but do not guarantee that every item will be current, complete, uninterrupted or free of error. The site is provided for general information, not as legal, financial, medical or other professional advice. Any service performance commitments are specified in the client's agreement.</p></section><section id="section-6"><h2>Third-party services</h2><p>The site may refer to or link to third-party services. Their websites, tools and terms are independently administered; you should review applicable policies. Our responsibility for third-party components of client projects is described in the relevant agreement.</p></section><section id="section-7"><h2>Results and limitations</h2><p>Website examples or marketing statements are not promises of a specific number of leads, impressions, sales, conversions, rankings or revenue. Outcomes depend on factors such as the offer, budget, market, client decisions, platform policies and implementation. Nothing in these terms limits rights or remedies that cannot lawfully be limited.</p></section><section id="section-8"><h2>Privacy</h2><p>Our <a href='privacy-policy.html'>Privacy Policy</a> explains how we handle personal information in connection with this site. If you submit an inquiry, we may respond to the request using those details.</p></section><section id="section-9"><h2>Changes and contact</h2><p>We may update these website terms prospectively and will revise the effective date. Please contact <a href='mailto:aureonscale@gmail.com'>aureonscale@gmail.com</a> with questions or concerns. Any applicable mandatory rights remain unaffected.</p></section></main>
+<nav aria-label="Contents" class="toc"><strong>Contents</strong><ul><li><a href="#section-1">Scope</a></li><li><a href="#section-2">Permitted use</a></li><li><a href="#section-3">Consultations and proposals</a></li><li><a href="#section-4">Intellectual property</a></li><li><a href="#section-5">Information and availability</a></li><li><a href="#section-6">Third-party services</a></li><li><a href="#section-7">Results and limitations</a></li><li><a href="#section-8">Privacy</a></li><li><a href="#section-9">Changes and contact</a></li></ul></nav><section id="section-1"><h2>Scope</h2><p>These Website Terms apply to use of aureonscale.com, an informational and consultation website operated by Masih Safi under the Aureon Scale brand. If you engage us to provide services, a separate written agreement governs the engagement. Where these website terms conflict with that agreement, the signed agreement governs the services.</p></section><section id="section-2"><h2>Permitted use</h2><p>You may browse the site and submit legitimate business inquiries. Do not interfere with site security or availability, attempt unauthorized access, impersonate others, submit malicious code, send fraudulent information, or use the site to violate the law or infringe another person's rights.</p></section><section id="section-3"><h2>Consultations and proposals</h2><p>Website descriptions and examples are for general informational purposes. Submitting an inquiry does not create a paid service agreement or authorize us to charge you. Fictional portfolio demos are examples of website functionality, not real offers, inventory, contractor services, restaurant reservations or financing. Sample prices and images are illustrative. They do not place actual orders or collect payments; use sample information only. Pricing, deliverables, timelines, support, payment terms and cancellation rights are established in the relevant written proposal or client agreement.</p></section><section id="section-4"><h2>Intellectual property</h2><p>Aureon Scale's original website materials, branding and content are protected by applicable intellectual property laws. Material belonging to third parties remains subject to the rights and licenses of its respective owners. You may view the site for legitimate purposes but may not copy, misrepresent, republish or commercially exploit protected material without permission or another lawful basis. Ownership and usage rights for client deliverables are determined under the service agreement. If you believe material on this website violates your rights, email <a href='mailto:aureonscale@gmail.com?subject=Rights%20concern'>aureonscale@gmail.com</a> with the relevant page, material, and details of your concern so we can review it.</p></section><section id="section-5"><h2>Information and availability</h2><p>We aim to keep website information useful and accurate but do not guarantee that every item will be current, complete, uninterrupted or free of error. The site is provided for general information, not as legal, financial, medical or other professional advice. Any service performance commitments are specified in the client's agreement.</p></section><section id="section-6"><h2>Third-party services</h2><p>The site may refer to or link to third-party services. Their websites, tools and terms are independently administered; you should review applicable policies. Our responsibility for third-party components of client projects is described in the relevant agreement.</p></section><section id="section-7"><h2>Results and limitations</h2><p>Website examples or marketing statements are not promises of a specific number of leads, impressions, sales, conversions, rankings or revenue. Outcomes depend on factors such as the offer, budget, market, client decisions, platform policies and implementation. Nothing in these terms limits rights or remedies that cannot lawfully be limited.</p></section><section id="section-8"><h2>Privacy</h2><p>Our <a href='privacy-policy.html'>Privacy Policy</a> explains how we handle personal information in connection with this site. If you submit an inquiry, we may respond to the request using those details.</p></section><section id="section-9"><h2>Changes and contact</h2><p>We may update these website terms prospectively and will revise the effective date. Please contact <a href='mailto:aureonscale@gmail.com'>aureonscale@gmail.com</a> with questions or concerns. Any applicable mandatory rights remain unaffected.</p></section></main>
 
   <footer>
     <a href="/" class="brand footer-brand">
@@ -622,16 +624,6 @@
     </nav>
   </footer>
 
-  <script>
-    function openMenu() {
-      document.getElementById("mobileMenu").classList.add("active");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeMenu() {
-      document.getElementById("mobileMenu").classList.remove("active");
-      document.body.style.overflow = "auto";
-    }
-  </script>
+  
 </body>
 </html>

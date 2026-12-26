@@ -544,10 +544,12 @@
     }
 
   </style>
+  <link rel="stylesheet" href="/accessibility-enhancements.css?v=20261226">
+  <script defer src="/accessibility-enhancements.js?v=20261226"></script>
 </head>
 
 <body>
-  <a class="legal-skip" href="#main">Skip to content</a>
+  <a class="aureon-skip" href="#main">Skip to content</a>
   <header>
     <div class="nav">
       <a href="/" class="brand">
@@ -555,7 +557,7 @@
         <div class="brand-text">Aureon <span>Scale</span></div>
       </a>
 
-      <nav class="desktop-links">
+      <nav class="desktop-links" aria-label="Main navigation">
         <a href="/">Home</a>
         <a href="services.html">Services</a>
         <a href="about.html">About us</a>
@@ -563,7 +565,7 @@
         <a href="contact.html" class="nav-cta">Contact</a>
       </nav>
 
-      <button class="menu-btn" onclick="openMenu()" aria-label="Open menu">
+      <button type="button" class="menu-btn" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
@@ -571,17 +573,17 @@
     </div>
   </header>
 
-  <div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
     <div class="mobile-card">
       <div class="mobile-top">
         <a href="/" class="brand">
           <img src="aureon-symol.png.png?v=red-20261222" alt="Aureon Scale logo">
           <div class="brand-text">Aureon <span>Scale</span></div>
         </a>
-        <button class="close-btn" onclick="closeMenu()" aria-label="Close menu">×</button>
+        <button type="button" class="close-btn" aria-label="Close menu">×</button>
       </div>
 
-      <nav class="mobile-links">
+      <nav class="mobile-links" aria-label="Mobile navigation">
         <a href="/">Home</a>
         <a href="services.html">Services</a>
         <a href="about.html">About us</a>
@@ -591,9 +593,9 @@
     </div>
   </div>
 
-  <main class="legal-wrap" id="main"><h1>AI and Automation Disclaimer</h1><p class="stamp">Effective: December 19, 2026</p>
+  <main class="legal-wrap" id="main" tabindex="-1"><h1>AI and Automation Disclaimer</h1><p class="stamp">Effective: December 26, 2026</p>
 
-<nav aria-label="Contents" class="toc"><strong>Contents</strong><ul><li><a href="#section-1">Scope</a></li><li><a href="#section-2">AI can make mistakes</a></li><li><a href="#section-3">Testing and deployment</a></li><li><a href="#section-4">Calls, texts and recordings</a></li><li><a href="#section-5">Data and third-party platforms</a></li><li><a href="#section-6">Content authenticity</a></li><li><a href="#section-7">Performance and responsibility</a></li><li><a href="#section-8">Contact</a></li></ul></nav><section id="section-1"><h2>Scope</h2><p>Aureon Scale may design or configure AI assistants, business workflow automation, dashboards, generated content, customer communication and integrations for clients. Features, data handling, limits and support depend on the specific project and providers.</p></section><section id="section-2"><h2>AI can make mistakes</h2><p>AI-generated outputs may be inaccurate, incomplete, outdated or unsuitable. Automated workflows can fail or behave unexpectedly when inputs, services or configurations change. Review important outputs and maintain human oversight and appropriate escalation. AI tools are not substitutes for licensed professional advice or emergency services.</p></section><section id="section-3"><h2>Testing and deployment</h2><p>Before putting an automation into production, agree on acceptance tests, permitted use, security, monitoring, access controls, escalation, fallback procedures and responsibilities. Avoid using AI as the sole decision-maker in consequential or regulated contexts without appropriate safeguards and specialist review.</p></section><section id="section-4"><h2>Calls, texts and recordings</h2><p>Automated and AI-generated telephone calls, text messages, recordings and follow-ups may be regulated. Before launch, the relevant parties must determine which consent, notice, identification, opt-out, recordkeeping and applicable call-recording requirements apply. A website consultation form alone is not blanket consent for automated or marketing communications. Do not deploy an outreach workflow until lawful permissions and suppression controls are in place.</p></section><section id="section-5"><h2>Data and third-party platforms</h2><p>AI and automation projects may use external model, hosting, messaging or integration providers. The particular tools and their data handling, retention, training and access settings should be agreed and documented for the project. Do not send confidential or sensitive information through an AI system unless the authorized parties have reviewed the applicable privacy, security and contractual requirements.</p></section><section id="section-6"><h2>Content authenticity</h2><p>AI-assisted content should be reviewed for accuracy, rights, permissions, representation and legally required disclosures. We do not authorize impersonation, fabricated testimonials, deceptive engagement, unauthorized voice cloning or rights infringement.</p></section><section id="section-7"><h2>Performance and responsibility</h2><p>No AI system can be guaranteed to respond accurately or operate without interruption. Project-specific commitments, responsibilities, service limitations, monitoring and incident procedures belong in the signed client agreement. This notice does not waive mandatory legal rights.</p></section><section id="section-8"><h2>Contact</h2><p>Discuss the intended use and risks of an AI or automation project with us before deployment. Email <a href='mailto:aureonscale@gmail.com'>aureonscale@gmail.com</a>.</p></section></main>
+<nav aria-label="Contents" class="toc"><strong>Contents</strong><ul><li><a href="#section-1">Scope</a></li><li><a href="#section-2">AI can make mistakes</a></li><li><a href="#section-3">Testing and deployment</a></li><li><a href="#section-4">Calls, texts and recordings</a></li><li><a href="#section-5">Data and third-party platforms</a></li><li><a href="#section-6">Content authenticity</a></li><li><a href="#section-7">Performance and responsibility</a></li><li><a href="#section-8">Contact</a></li></ul></nav><section id="section-1"><h2>Scope</h2><p>Aureon Scale may design or configure AI assistants, business workflow automation, dashboards, generated content, customer communication and integrations for clients. Features, data handling, limits and support depend on the specific project and providers. Olivia on this website is an automated, rules-based guide, not a human representative or live external AI model. Its responses do not constitute binding offers or individualized professional advice.</p></section><section id="section-2"><h2>AI can make mistakes</h2><p>AI-generated outputs may be inaccurate, incomplete, outdated or unsuitable. Automated workflows can fail or behave unexpectedly when inputs, services or configurations change. Review important outputs and maintain human oversight and appropriate escalation. AI tools are not substitutes for licensed professional advice or emergency services.</p></section><section id="section-3"><h2>Testing and deployment</h2><p>Before putting an automation into production, agree on acceptance tests, permitted use, security, monitoring, access controls, escalation, fallback procedures and responsibilities. Avoid using AI as the sole decision-maker in consequential or regulated contexts without appropriate safeguards and specialist review.</p></section><section id="section-4"><h2>Calls, texts and recordings</h2><p>Automated and AI-generated telephone calls, text messages, recordings and follow-ups may be regulated. Before launch, the relevant parties must determine which consent, notice, identification, opt-out, recordkeeping and applicable call-recording requirements apply. A website consultation form alone is not blanket consent for automated or marketing communications. Do not deploy an outreach workflow until lawful permissions and suppression controls are in place.</p></section><section id="section-5"><h2>Data and third-party platforms</h2><p>AI and automation projects may use external model, hosting, messaging or integration providers. The particular tools and their data handling, retention, training and access settings should be agreed and documented for the project. Do not send confidential or sensitive information through an AI system unless the authorized parties have reviewed the applicable privacy, security and contractual requirements.</p></section><section id="section-6"><h2>Content authenticity</h2><p>AI-assisted content should be reviewed for accuracy, rights, permissions, representation and legally required disclosures. We do not authorize impersonation, fabricated testimonials, deceptive engagement, unauthorized voice cloning or rights infringement.</p></section><section id="section-7"><h2>Performance and responsibility</h2><p>No AI system can be guaranteed to respond accurately or operate without interruption. Project-specific commitments, responsibilities, service limitations, monitoring and incident procedures belong in the signed client agreement. This notice does not waive mandatory legal rights.</p></section><section id="section-8"><h2>Contact</h2><p>Discuss the intended use and risks of an AI or automation project with us before deployment. Email <a href='mailto:aureonscale@gmail.com'>aureonscale@gmail.com</a>.</p></section></main>
 
   <footer>
     <a href="/" class="brand footer-brand">
@@ -622,16 +624,6 @@
     </nav>
   </footer>
 
-  <script>
-    function openMenu() {
-      document.getElementById("mobileMenu").classList.add("active");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeMenu() {
-      document.getElementById("mobileMenu").classList.remove("active");
-      document.body.style.overflow = "auto";
-    }
-  </script>
+  
 </body>
 </html>

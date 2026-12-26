@@ -17,10 +17,10 @@ const dishes=[
 ];
 const byId=id=>dishes.find(d=>d.id===id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let cart={};try{const raw=JSON.parse(localStorage.getItem("ember-fig-demo-cart")||"{}");for(const [id,num] of Object.entries(raw||{})){if(byId(id)&&Number.isInteger(num)&&num>0)cart[id]=Math.min(num,99);}}catch{}
+let cart={};try{localStorage.removeItem("ember-fig-demo-cart");const raw=JSON.parse(sessionStorage.getItem("ember-fig-demo-cart")||"{}");for(const [id,num] of Object.entries(raw||{})){if(byId(id)&&Number.isInteger(num)&&num>0)cart[id]=Math.min(num,99);}}catch{}
 let toastTimer=0;
 function toast(message){const el=q("#toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2000);}
-function save(){try{localStorage.setItem("ember-fig-demo-cart",JSON.stringify(cart));}catch{}qa(".cart-count").forEach(el=>el.textContent=Object.values(cart).reduce((a,b)=>a+b,0));}
+function save(){try{if(Object.keys(cart).length)sessionStorage.setItem("ember-fig-demo-cart",JSON.stringify(cart));else sessionStorage.removeItem("ember-fig-demo-cart");}catch{}qa(".cart-count").forEach(el=>el.textContent=Object.values(cart).reduce((a,b)=>a+b,0));}
 function add(id){const dish=byId(id);if(!dish)return;cart[id]=Math.min(99,(cart[id]||0)+1);save();if(q("#cart-dialog").open)renderCart();toast(dish.name+" added to your bag");}
 function card(d){return '<article class="dish-card">'+(d.photo?'<button type="button" class="dish-photo photo-'+d.photo+'" data-dish="'+d.id+'" aria-label="View '+esc(d.name)+'"></button>':'')+'<div class="card-body"><span class="label">'+d.tag+'</span><div class="card-title"><h3>'+esc(d.name)+'</h3><span class="price">'+money(d.price)+'</span></div><p>'+esc(d.desc)+'</p><div class="card-actions"><button type="button" class="text-btn" data-dish="'+d.id+'">View details</button><button type="button" class="small-btn" data-add="'+d.id+'" aria-label="Add '+esc(d.name)+' to bag">Add to bag +</button></div></div></article>';}
 const featured=q("#featured-grid");if(featured)featured.innerHTML=["hummus","ribeye","branzino"].map(id=>card(byId(id))).join("");

@@ -544,10 +544,12 @@
     }
 
   </style>
+  <link rel="stylesheet" href="/accessibility-enhancements.css?v=20261226">
+  <script defer src="/accessibility-enhancements.js?v=20261226"></script>
 </head>
 
 <body>
-  <a class="legal-skip" href="#main">Skip to content</a>
+  <a class="aureon-skip" href="#main">Skip to content</a>
   <header>
     <div class="nav">
       <a href="/" class="brand">
@@ -555,7 +557,7 @@
         <div class="brand-text">Aureon <span>Scale</span></div>
       </a>
 
-      <nav class="desktop-links">
+      <nav class="desktop-links" aria-label="Main navigation">
         <a href="/">Home</a>
         <a href="services.html">Services</a>
         <a href="about.html">About us</a>
@@ -563,7 +565,7 @@
         <a href="contact.html" class="nav-cta">Contact</a>
       </nav>
 
-      <button class="menu-btn" onclick="openMenu()" aria-label="Open menu">
+      <button type="button" class="menu-btn" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
@@ -571,17 +573,17 @@
     </div>
   </header>
 
-  <div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
     <div class="mobile-card">
       <div class="mobile-top">
         <a href="/" class="brand">
           <img src="aureon-symol.png.png?v=red-20261222" alt="Aureon Scale logo">
           <div class="brand-text">Aureon <span>Scale</span></div>
         </a>
-        <button class="close-btn" onclick="closeMenu()" aria-label="Close menu">×</button>
+        <button type="button" class="close-btn" aria-label="Close menu">×</button>
       </div>
 
-      <nav class="mobile-links">
+      <nav class="mobile-links" aria-label="Mobile navigation">
         <a href="/">Home</a>
         <a href="services.html">Services</a>
         <a href="about.html">About us</a>
@@ -591,9 +593,9 @@
     </div>
   </div>
 
-  <main class="legal-wrap" id="main"><h1>Cookie Policy</h1><p class="stamp">Effective: December 19, 2026</p>
+  <main class="legal-wrap" id="main" tabindex="-1"><h1>Cookie Policy</h1><p class="stamp">Effective: December 26, 2026</p>
 
-<nav aria-label="Contents" class="toc"><strong>Contents</strong><ul><li><a href="#section-1">What cookies are</a></li><li><a href="#section-2">Our current website</a></li><li><a href="#section-3">Hosting and external services</a></li><li><a href="#section-4">Browser controls</a></li><li><a href="#section-5">Future changes</a></li></ul></nav><section id="section-1"><h2>What cookies are</h2><p>Cookies are small files stored by a web browser. Similar technologies can store or recognize information on a device. Some support technical functionality, while others measure activity or facilitate advertising.</p></section><section id="section-2"><h2>Our current website</h2><p>Aureon Scale does not deploy Google Analytics, Meta Pixel or other marketing tracker scripts on its public website. The site uses static hosting and a third-party consultation form. Aureon Scale does not use website visitor information for cross-context targeted advertising.</p></section><section id="section-3"><h2>Hosting and external services</h2><p>GitHub Pages records visitor IP addresses for security. Formspree processes the information you submit through the contact form and may use technical measures as part of its own service. Consult the relevant provider's privacy notice: <a href='https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement'>GitHub</a> and <a href='https://formspree.io/legal/privacy-policy/'>Formspree</a>. Other websites you visit through links may have different practices.</p></section><section id="section-4"><h2>Browser controls</h2><p>You can manage cookies or site data through your browser settings. Restricting cookies may affect some third-party features. The website does not implement a separate response to the legacy Do Not Track signal because it does not conduct cross-site advertising tracking.</p></section><section id="section-5"><h2>Future changes</h2><p>Before introducing nonessential analytics or advertising tags, we will assess applicable notice, choice and consent requirements and update this policy. Contact <a href='mailto:aureonscale@gmail.com?subject=Cookie%20question'>aureonscale@gmail.com</a> with questions. See our <a href='privacy-policy.html'>Privacy Policy</a> for other privacy information.</p></section></main>
+<nav aria-label="Contents" class="toc"><strong>Contents</strong><ul><li><a href="#section-1">What cookies are</a></li><li><a href="#section-2">Our current website</a></li><li><a href="#section-3">Hosting and external services</a></li><li><a href="#section-4">Browser controls</a></li><li><a href="#section-5">Future changes</a></li></ul></nav><section id="section-1"><h2>What cookies are</h2><p>Cookies are small files stored by a web browser. Similar technologies can store or recognize information on a device. Some support technical functionality, while others measure activity or facilitate advertising.</p></section><section id="section-2"><h2>Our current website</h2><p>Aureon Scale does not deploy Google Analytics, Meta Pixel or other marketing tracker scripts on its public website. The site uses static hosting and a third-party consultation form. Aureon Scale does not use website visitor information for cross-context targeted advertising.</p><p>Olivia does not use cookies or browser storage for chat messages. Our fictional restaurant and dealership demonstrations use browser session storage only to remember a sample cart or saved sample vehicles in the same browser tab. This storage is used when you interact with those features; it is not used for advertising or profiling. Close the tab or clear site data in your browser to remove it. Older versions used local storage for these two features; current versions remove those old keys when the demo is opened.</p></section><section id="section-3"><h2>Hosting and external services</h2><p>GitHub Pages records visitor IP addresses for security. Formspree processes the information you submit through the contact form and may use technical measures as part of its own service. Domain, DNS or website security services may also be provided by <a href='https://www.cloudflare.com/privacypolicy/'>Cloudflare</a>. Consult the relevant provider's privacy notice: <a href='https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement'>GitHub</a> and <a href='https://formspree.io/legal/privacy-policy/'>Formspree</a>. Other websites you visit through links may have different practices.</p></section><section id="section-4"><h2>Browser controls</h2><p>You can manage cookies or site data through your browser settings. Restricting cookies may affect some third-party features. The website does not implement a separate response to the legacy Do Not Track signal because it does not conduct cross-site advertising tracking.</p></section><section id="section-5"><h2>Future changes</h2><p>Before introducing nonessential analytics or advertising tags, we will assess applicable notice, choice and consent requirements and update this policy. Contact <a href='mailto:aureonscale@gmail.com?subject=Cookie%20question'>aureonscale@gmail.com</a> with questions. See our <a href='privacy-policy.html'>Privacy Policy</a> for other privacy information.</p></section></main>
 
   <footer>
     <a href="/" class="brand footer-brand">
@@ -622,16 +624,6 @@
     </nav>
   </footer>
 
-  <script>
-    function openMenu() {
-      document.getElementById("mobileMenu").classList.add("active");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeMenu() {
-      document.getElementById("mobileMenu").classList.remove("active");
-      document.body.style.overflow = "auto";
-    }
-  </script>
+  
 </body>
 </html>
