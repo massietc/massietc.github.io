@@ -1,0 +1,36 @@
+
+/* Elite Concierge — a self-contained, browser-only rental inquiry assistant. */
+#elite-concierge{position:fixed;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));z-index:45;font-family:Arial,Helvetica,sans-serif;color:#f7f2e8}
+#elite-concierge [hidden]{display:none!important}
+#elite-concierge button,#elite-concierge a{font-family:inherit}
+.ec-icon{width:21px;height:21px;flex-shrink:0;display:block;pointer-events:none}
+.ec-launcher{border:1px solid #e4c381;background:linear-gradient(120deg,#eac983,#bd914d);color:#17130b;display:flex;align-items:center;justify-content:center;gap:11px;padding:15px 18px;min-height:56px;box-shadow:0 12px 40px #0009;transition:transform .2s,background .2s;border-radius:3px;cursor:pointer}
+.ec-launcher:hover{transform:translateY(-3px);background:#f0d89b}.ec-launcher .ec-icon{width:24px;height:24px}
+.ec-launcher-label{font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;font-weight:700;white-space:nowrap}
+.ec-panel{width:min(390px,calc(100vw - 30px));height:min(610px,calc(100dvh - 104px));min-height:300px;background:#111112;border:1px solid #bfa16780;box-shadow:0 20px 100px #000a;display:flex;flex-direction:column;overflow:hidden;border-radius:4px}
+.ec-panel-head{flex-shrink:0;display:flex;align-items:center;gap:12px;padding:18px 16px;border-bottom:1px solid #c49b4b38;background:linear-gradient(114deg,#1c1913,#111112 76%)}
+.ec-brandmark{height:47px;width:47px;object-fit:cover;border-radius:50%;border:1px solid #bda06380;flex-shrink:0}
+.ec-heading{line-height:1.2;font-family:Georgia,'Times New Roman',serif;font-size:1.4rem;letter-spacing:-.04em;color:#fff;margin:0}
+.ec-subtitle{font-size:.69rem;margin-top:4px;line-height:1.4;color:#c5bda9;display:flex;align-items:center;gap:7px}
+.ec-status{width:6px;height:6px;background:#d8b56e;border-radius:50%;box-shadow:0 0 9px #d8b56e80}
+.ec-close{margin-left:auto;display:grid;place-items:center;background:#ffffff07;border:1px solid #d8b56e50;width:36px;height:36px;border-radius:50%;cursor:pointer;color:#eddaae;flex-shrink:0}
+.ec-close:hover{background:#d8b56e26}
+.ec-log{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#6a5740 transparent;padding:18px 15px 10px;display:flex;flex-direction:column;gap:12px;flex:1;scroll-behavior:smooth}
+.ec-message{font-size:.84rem;line-height:1.58;max-width:91%;white-space:pre-wrap;overflow-wrap:anywhere}
+.ec-assistant{align-self:flex-start;background:#1c1b1a;border:1px solid #d8b56e25;color:#f4efe7;padding:12px 13px;border-radius:1px 12px 12px 12px}
+.ec-user{align-self:flex-end;background:#d8b56e;color:#201609;font-weight:500;padding:10px 13px;border-radius:12px 1px 12px 12px}
+.ec-actions{display:flex;align-items:start;gap:7px;flex-wrap:wrap;max-width:100%;margin-top:-3px}
+.ec-action{border:1px solid #a58a55;background:#d8b56e09;color:#efcb81;padding:9px 10px;font-size:.72rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;line-height:1.25;text-align:left;border-radius:1px}
+.ec-action:hover{background:#d8b56e20;border-color:#efcb81}.ec-action .ec-icon{width:14px;height:14px}
+.ec-quick{display:flex;gap:6px;flex-wrap:wrap;padding:9px 15px 12px;border-top:1px solid #ffffff0c;flex-shrink:0}
+.ec-quick button{border:1px solid #ffffff28;background:#151516;color:#e6ddcc;padding:8px 9px;font-size:.72rem;cursor:pointer;line-height:1.3}
+.ec-quick button:hover{border-color:#d8b56e;color:#d8b56e}
+.ec-form{display:flex;align-items:center;gap:8px;padding:11px 13px;border-top:1px solid #ffffff1a;flex-shrink:0}
+.ec-form input{min-width:0;flex:1;border:1px solid #ffffff29;background:#0b0b0c;color:#f6f1e6;padding:13px 10px;font:400 16px Arial,Helvetica,sans-serif;border-radius:1px;height:48px;outline-offset:2px}
+.ec-form input::placeholder{color:#8e877c;font-size:.8rem}.ec-form input:focus{border-color:#d8b56e}
+.ec-send{border:1px solid #e1c27e;background:linear-gradient(110deg,#e9c883,#bf9453);color:#1c1509;width:48px;height:48px;display:grid;place-items:center;cursor:pointer;border-radius:1px;flex-shrink:0}
+.ec-send:hover{background:#f1d69a}.ec-send:disabled{opacity:.45;cursor:default}
+.ec-footer{color:#a49d91;padding:0 14px 12px;font-size:.64rem;line-height:1.35;letter-spacing:.005em;flex-shrink:0}
+#elite-concierge button:focus-visible,#elite-concierge a:focus-visible,#elite-concierge input:focus-visible{outline:2px solid #e9c883;outline-offset:3px}
+@media(max-width:600px){#elite-concierge{right:max(13px,env(safe-area-inset-right));bottom:max(13px,env(safe-area-inset-bottom))}.ec-launcher{width:54px;height:54px;min-height:54px;padding:0;border-radius:50%;box-shadow:0 8px 30px #0008}.ec-launcher-label{position:absolute;overflow:hidden;clip:rect(0,0,0,0);width:1px;height:1px}.ec-panel{width:min(390px,calc(100vw - 26px));height:min(600px,calc(100dvh - 86px));max-height:calc(100dvh - 26px)}.ec-panel-head{padding:15px 13px}.ec-log{padding:13px}.ec-message{font-size:.82rem}.ec-quick{padding-inline:12px}.ec-form{padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){.ec-launcher{transition:none}.ec-log{scroll-behavior:auto}}
